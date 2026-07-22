@@ -1,0 +1,782 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+
+body{
+
+    min-height:100vh;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    overflow-x:hidden;
+
+    font-family:"Comic Sans MS", cursive;
+
+    background:
+    linear-gradient(
+        135deg,
+        #ffd6ec,
+        #fff5fb,
+        #ffcce5
+    );
+
+}
+
+
+
+/* ✨ Stars */
+
+.stars::before,
+.stars::after{
+
+    content:"✨ ⭐ 💗 🌸";
+
+    position:fixed;
+
+    width:100%;
+
+    font-size:35px;
+
+    animation:starsMove 8s infinite linear;
+
+    opacity:.5;
+
+    pointer-events:none;
+
+}
+
+
+.stars::after{
+
+    animation-duration:12s;
+
+    top:50%;
+
+}
+
+
+
+@keyframes starsMove{
+
+from{
+
+transform:translateY(100vh);
+
+}
+
+to{
+
+transform:translateY(-100vh);
+
+}
+
+}
+
+
+
+/* 🎀 Main Card */
+
+
+.container{
+
+    position:relative;
+
+    z-index:5;
+
+    width:min(90%,400px);
+
+    padding:40px 25px;
+
+    text-align:center;
+
+
+    background:
+    rgba(255,255,255,.75);
+
+
+    backdrop-filter:blur(10px);
+
+
+    border-radius:40px;
+
+
+    box-shadow:
+
+    0 20px 50px rgba(255,100,170,.3);
+
+
+    animation:appear 1s ease;
+
+}
+
+
+
+@keyframes appear{
+
+from{
+
+opacity:0;
+
+transform:translateY(50px);
+
+}
+
+to{
+
+opacity:1;
+
+transform:translateY(0);
+
+}
+
+}
+
+
+
+/* 🐱 Hello Kitty */
+
+
+.kitty img{
+
+    width:150px;
+
+    max-width:70%;
+
+    height:auto;
+
+    animation:bounce 2s infinite;
+
+    filter:drop-shadow(0 10px 15px #ff9ac8);
+
+}
+
+
+
+@keyframes bounce{
+
+0%,100%{
+
+transform:translateY(0);
+
+}
+
+50%{
+
+transform:translateY(-20px);
+
+}
+
+}
+
+
+
+
+/* Titles */
+
+
+h1{
+
+    color:#ff4f9a;
+
+    font-size:32px;
+
+    margin:20px 0;
+
+}
+
+
+
+p{
+
+    margin:20px 0;
+
+    font-size:18px;
+
+    color:#555;
+
+}
+
+
+
+
+/* Typing */
+
+
+.typing{
+
+    color:#ff75b5;
+
+    font-size:18px;
+
+    overflow:hidden;
+
+    white-space:nowrap;
+
+    animation:typing 4s steps(40) infinite;
+
+}
+
+
+
+@keyframes typing{
+
+from{
+
+width:0;
+
+}
+
+to{
+
+width:100%;
+
+}
+
+}
+
+
+
+/* Buttons */
+
+
+button{
+
+    border:none;
+
+    width:80%;
+
+    max-width:250px;
+
+    padding:15px;
+
+    margin:10px;
+
+
+    border-radius:50px;
+
+
+    background:
+
+    linear-gradient(
+    45deg,
+    #ff69b4,
+    #ff9fd2
+    );
+
+
+    color:white;
+
+    font-size:17px;
+
+
+    cursor:pointer;
+
+
+    box-shadow:
+
+    0 10px 20px rgba(255,100,160,.3);
+
+
+    transition:.3s;
+
+}
+
+
+
+button:active{
+
+    transform:scale(.95);
+
+}
+
+
+
+.mad{
+
+background:
+
+linear-gradient(
+45deg,
+#777,
+#aaa
+);
+
+}
+
+
+
+/* 💗 Floating hearts */
+
+
+.heart{
+
+position:fixed;
+
+font-size:40px;
+
+bottom:-50px;
+
+left:15%;
+
+animation:float 6s infinite;
+
+}
+
+
+
+.h2{
+
+left:50%;
+
+animation-delay:2s;
+
+}
+
+
+.h3{
+
+left:80%;
+
+animation-delay:4s;
+
+}
+
+
+
+@keyframes float{
+
+from{
+
+transform:translateY(0) rotate(0);
+
+opacity:1;
+
+}
+
+to{
+
+transform:translateY(-900px) rotate(360deg);
+
+opacity:0;
+
+}
+
+}
+
+
+
+
+/* 🎮 Game */
+
+
+#gameBox{
+
+height:300px;
+
+width:100%;
+
+
+background:#fff0f8;
+
+
+border-radius:25px;
+
+
+position:relative;
+
+
+overflow:hidden;
+
+
+margin:20px 0;
+
+
+border:3px dashed #ff8fc7;
+
+}
+
+
+
+.gameHeart{
+
+position:absolute;
+
+font-size:35px;
+
+cursor:pointer;
+
+animation:heartFall 4s linear;
+
+}
+
+
+
+@keyframes heartFall{
+
+from{
+
+top:-50px;
+
+}
+
+to{
+
+top:300px;
+
+}
+
+}
+
+
+
+
+/* 🎁 Gift */
+
+
+.gift{
+
+font-size:90px;
+
+cursor:pointer;
+
+animation:giftMove 1.5s infinite;
+
+}
+
+
+
+@keyframes giftMove{
+
+50%{
+
+transform:translateY(-20px) rotate(5deg);
+
+}
+
+}
+
+
+
+#letter{
+
+margin-top:20px;
+
+font-size:18px;
+
+color:#ff4f9a;
+
+line-height:1.6;
+
+}
+
+
+
+
+/* 🎉 Confetti */
+
+
+.confetti{
+
+position:fixed;
+
+top:-20px;
+
+font-size:30px;
+
+animation:confettiFall 3s linear;
+
+}
+
+
+
+@keyframes confettiFall{
+
+to{
+
+transform:translateY(100vh) rotate(360deg);
+
+opacity:0;
+
+}
+
+}
+
+
+
+
+/* 🎀 Final Screen */
+
+
+#finalScreen{
+
+display:none;
+
+position:fixed;
+
+inset:0;
+
+
+background:
+
+linear-gradient(
+135deg,
+#ffd6ec,
+#fff5fb
+);
+
+
+align-items:center;
+
+justify-content:center;
+
+
+gap:40px;
+
+
+z-index:100;
+
+
+padding:20px;
+
+
+}
+
+
+
+.sideImg{
+
+width:180px;
+
+max-width:30vw;
+
+animation:floatKitty 2s infinite;
+
+}
+
+
+
+
+.finalMessage{
+
+
+background:white;
+
+
+padding:35px;
+
+
+width:min(90%,350px);
+
+
+border-radius:40px;
+
+
+text-align:center;
+
+
+box-shadow:
+
+0 20px 50px #ff9ac8;
+
+
+animation:showBox 1s;
+
+
+}
+
+
+
+.finalMessage h1{
+
+font-size:35px;
+
+}
+
+
+
+@keyframes floatKitty{
+
+50%{
+
+transform:translateY(-20px);
+
+}
+
+}
+
+
+
+@keyframes showBox{
+
+
+from{
+
+transform:scale(0);
+
+opacity:0;
+
+}
+
+
+to{
+
+transform:scale(1);
+
+opacity:1;
+
+}
+
+
+}
+
+
+
+.magicHeart{
+
+position:fixed;
+
+font-size:35px;
+
+animation:heartUp 3s linear;
+
+}
+
+
+
+@keyframes heartUp{
+
+
+to{
+
+bottom:100vh;
+
+opacity:0;
+
+}
+
+}
+
+
+
+
+/* 📱 PHONE VERSION */
+
+
+@media(max-width:600px){
+
+
+body{
+
+padding:15px;
+
+}
+
+
+.container{
+
+width:100%;
+
+padding:30px 20px;
+
+border-radius:30px;
+
+}
+
+
+
+h1{
+
+font-size:25px;
+
+}
+
+
+
+p{
+
+font-size:16px;
+
+}
+
+
+
+.kitty img{
+
+width:120px;
+
+}
+
+
+
+button{
+
+width:90%;
+
+font-size:16px;
+
+}
+
+
+
+#gameBox{
+
+height:250px;
+
+}
+
+
+
+.gameHeart{
+
+font-size:30px;
+
+}
+
+
+
+
+#finalScreen{
+
+
+flex-direction:column;
+
+gap:10px;
+
+overflow-y:auto;
+
+}
+
+
+
+.sideImg{
+
+width:120px;
+
+max-width:40%;
+
+}
+
+
+
+.finalMessage{
+
+padding:25px;
+
+}
+
+
+
+.finalMessage h1{
+
+font-size:28px;
+
+}
+
+
+
+}
